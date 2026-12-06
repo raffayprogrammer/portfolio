@@ -484,19 +484,29 @@ section {
 
 /* ── Demos ──────────────────────────────────────────────────────────── */
 .demos {
-  display: grid;
-  gap: 2.5rem 2rem;
+  border-top: 1px solid var(--ink);
   margin-top: 3.5rem;
+}
+
+/* One demo per row: video on the left, its details on the right. */
+.demo {
+  display: grid;
+  gap: 1rem 2rem;
   grid-template-columns: 1fr;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 @media (min-width: 52rem) {
-  .demos {
-    grid-template-columns: repeat(2, 1fr);
+  .demo {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    padding: 2.5rem 0;
   }
 }
 
 .demo video {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--paper-2);
@@ -507,7 +517,6 @@ section {
 .demo-meta {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
 }
 
 .demo-meta .n {
