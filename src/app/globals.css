@@ -482,55 +482,23 @@ section {
   padding-bottom: 0.15rem;
 }
 
-/* ── Demos ──────────────────────────────────────────────────────────── */
-.demos {
-  border-top: 1px solid var(--ink);
-  margin-top: 3.5rem;
-}
-
-/* One demo per row: video on the left, its details on the right. */
-.demo {
-  display: grid;
-  gap: 1rem 2rem;
-  grid-template-columns: 1fr;
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
+/* ── Demo rows: recording under the title ─────────────────────────── */
 @media (min-width: 52rem) {
-  .demo {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: start;
-    padding: 2.5rem 0;
+  /* A video needs more room than a title, so these rows give the middle
+     column a share of the width instead of the fixed 18rem. */
+  .row.row-media {
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
-.demo video {
+.row-media video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  margin-top: 1rem;
   background: var(--paper-2);
   border: 1px solid var(--rule);
   object-fit: cover;
-}
-
-.demo-meta {
-  display: flex;
-  gap: 1rem;
-}
-
-.demo-meta .n {
-  font-family: var(--font-mono-code), ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  color: var(--accent);
-  padding-top: 0.15rem;
-}
-
-.demo p {
-  margin-top: 0.6rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--graphite);
 }
 
 /* ── Toolkit: label left, items right ───────────────────────────────── */

@@ -1,4 +1,4 @@
-import { projects } from "@/content/site";
+import { demos, projects } from "@/content/site";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -53,6 +53,42 @@ export default function Projects() {
                   View project
                 </a>
               )}
+            </div>
+          </Reveal>
+        ))}
+
+        {/* Demos continue the same index, with the recording under the title.
+            The empty anchor keeps the nav's "Demos" link landing here. */}
+        <div id="demos" className="anchor" aria-hidden="true" />
+        {demos.map((demo, i) => (
+          <Reveal as="article" className="row row-media" key={demo.slug}>
+            <div className="row-num">
+              {String(projects.length + i + 1).padStart(2, "0")}
+            </div>
+
+            <div>
+              <h3>{demo.title}</h3>
+              {/* preload="none" keeps twelve videos off the initial page load —
+                  the poster is all that's fetched until someone hits play. */}
+              <video
+                controls
+                preload="none"
+                playsInline
+                poster={`/demos/${demo.slug}.png`}
+              >
+                <source src={`/demos/${demo.slug}.mp4`} type="video/mp4" />
+                Your browser can&apos;t play this video.{" "}
+                <a href={`/demos/${demo.slug}.mp4`}>Download it instead.</a>
+              </video>
+            </div>
+
+            <div>
+              <p>{demo.blurb}</p>
+              <div className="pills">
+                {demo.tools.map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
             </div>
           </Reveal>
         ))}
